@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { SpotifyApi } from "@spotify/web-api-ts-sdk";
 import { protectedProcedure, router } from "..";
-import { db } from "@/server/db";
+import { getDb } from "@/server/db";
 import { account } from "@/db/schema";
 import { eq } from "drizzle-orm";
 
@@ -11,7 +11,7 @@ type Limit = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 1
   41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50;
 
 async function getSpotifyClient(userId: string) {
-  const accts = await db
+  const accts = await getDb()
     .select()
     .from(account)
     .where(eq(account.userId, userId));

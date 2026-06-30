@@ -2,7 +2,9 @@
 
 import { createAuthClient } from "better-auth/client";
 
-const authClient = createAuthClient();
+const authClient = createAuthClient({
+  baseURL: typeof window !== "undefined" ? window.location.origin : "https://tune-scope-psi.vercel.app",
+});
 
 export function SignInButton() {
   return (
